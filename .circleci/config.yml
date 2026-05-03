@@ -1,0 +1,102 @@
+version: 2.1
+
+executors:
+  playwright:
+    docker:
+      - image: mcr.microsoft.com/playwright/python:v1.44.0-jammy
+    resource_class: medium
+    working_directory: ~/project
+
+jobs:
+
+  # ── Full E2E suite — runs on develop ──────────────────────────────────────
+  e2e-tests:
+    executor: playwright
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - pip-{{ checksum "requirements.txt" }}
+      - run:
+          name: Install dependencies
+          command: pip install -r requirements.txt
+      - save_cache:
+          key: pip-{{ checksum "requirements.txt" }}
+          paths:
+            - ~/.cache/pip
+      - run:
+          name: Inject auth session
+          command: echo $AUTH_JSON > auth.json
+      - run:
+          name: Inject environment variables
+          command: |
+            echo "BASE_URL=$BASE_URL" > .env
+            echo "USER_ID=$USER_ID" >> .env
+      - run:
+          name: Run full E2E suite
+          command: pytest tests/ -v
+      - store_test_results:
+          path: reports/test_results.xml
+      - store_artifacts:
+          path: reports/
+          destination: test-reports
+
+  # ── Smoke tests only — runs on main ───────────────────────────────────────
+  smoke-tests:
+    executor: playwright
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - pip-{{ checksum "requirements.txt" }}
+      - run:
+          name: Install dependencies
+          command: pip install -r requirements.txt
+      - run:
+          name: Inject auth session
+          command: echo $AUTH_JSON > auth.json
+      - run:
+          name: Inject environment variables
+          command: |
+            echo "BASE_URL=$BASE_URL" > .env
+            echo "USER_ID=$USER_ID" >> .env
+      - run:
+          name: Run smoke tests only
+          command: pytest tests/ -v -m smoke
+      - store_test_results:
+          path: reports/test_results.xml
+      - store_artifacts:
+          path: reports/
+          destination: test-reports
+
+workflows:
+
+  # ── develop — full suite ───────────────────────────────────────────────────
+  develop:
+    jobs:
+      - e2e-tests:
+          context: roadtrippers-e2e-secrets
+          filters:
+            branches:
+              only: develop
+
+  # ── main — smoke only ─────────────────────────────────────────────────────
+  production:
+    jobs:
+      - smoke-tests:
+          context: roadtrippers-e2e-secrets
+          filters:
+            branches:
+              only: main
+
+  # ── Nightly — full suite on main ──────────────────────────────────────────
+  nightly:
+    triggers:
+      - schedule:
+          cron: "0 2 * * *"
+          filters:
+            branches:
+              only: main
+    jobs:
+      - e2e-tests:
+          context: roadtrippers-e2e-secrets

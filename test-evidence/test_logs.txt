@@ -1,0 +1,72 @@
+2026-05-03 19:32:17 | INFO | utils.base_api | GET https://maps.roadtrippers.com/api/v2/users/9113304/trips?page_size=1&page=1
+2026-05-03 19:32:18 | INFO | utils.base_api | Response: 200
+2026-05-03 19:32:18 | INFO | utils.base_api | GET https://maps.roadtrippers.com/api/v2/users/9113304/trips?page_size=50&page=1
+2026-05-03 19:32:18 | INFO | utils.base_api | Response: 200
+2026-05-03 19:32:18 | INFO | utils.base_api | GET https://maps.roadtrippers.com/api/v2/users/9113304/trips?page_size=4&sort[trips]=-updated_at
+2026-05-03 19:32:18 | INFO | utils.base_api | Response: 200
+2026-05-03 19:32:18 | INFO | utils.base_api | GET https://maps.roadtrippers.com/api/v2/users/9113304/trips?page_size=4&sort[trips]=updated_at
+2026-05-03 19:32:19 | INFO | utils.base_api | Response: 200
+2026-05-03 19:32:19 | INFO | utils.base_api | GET https://maps.roadtrippers.com/api/v2/users/9113304/trips?page_size=4&sort[trips]=-created_at
+2026-05-03 19:32:19 | INFO | utils.base_api | Response: 200
+2026-05-03 19:32:19 | INFO | utils.base_api | GET https://maps.roadtrippers.com/api/v2/users/9113304/trips?page_size=4&page=1
+2026-05-03 19:32:19 | INFO | utils.base_api | Response: 200
+2026-05-03 19:32:19 | INFO | utils.base_api | GET https://maps.roadtrippers.com/api/v2/users/999999999/trips?page_size=4
+2026-05-03 19:32:20 | INFO | utils.base_api | Response: 404
+2026-05-03 19:32:20 | INFO | pages.trip_page | Navigating to Roadtrippers
+2026-05-03 19:32:23 | INFO | pages.trip_page | Waiting for map to load
+2026-05-03 19:32:24 | INFO | pages.trip_page | Handling overlays — cookies and promo
+2026-05-03 19:32:25 | INFO | pages.trip_page | Clicking Start Trip
+2026-05-03 19:32:25 | INFO | pages.trip_page | Entering starting point: Xyzabcqwerty123
+2026-05-03 19:32:25 | INFO | pages.trip_page | Entering destination: Xyzabcqwerty123
+2026-05-03 19:32:25 | INFO | pages.trip_page | Clicking Create trip
+2026-05-03 19:32:25 | INFO | pages.trip_page | Navigating to Roadtrippers
+2026-05-03 19:32:29 | INFO | pages.trip_page | Waiting for map to load
+2026-05-03 19:32:29 | INFO | pages.trip_page | Navigating to Roadtrippers
+2026-05-03 19:32:33 | INFO | pages.trip_page | Waiting for map to load
+2026-05-03 19:32:33 | INFO | pages.trip_page | Handling overlays — cookies and promo
+2026-05-03 19:32:34 | INFO | pages.trip_page | Clicking Start Trip
+2026-05-03 19:32:34 | INFO | pages.trip_page | Entering starting point: chicago
+2026-05-03 19:32:34 | INFO | pages.trip_page | Selecting starting point: Chicago Chicago IL
+2026-05-03 19:32:35 | INFO | pages.trip_page | Entering destination: los angeles
+2026-05-03 19:32:35 | INFO | pages.trip_page | Selecting destination: Los Angeles Los Angeles CA
+2026-05-03 19:32:36 | INFO | pages.trip_page | Clicking Create trip
+2026-05-03 19:32:36 | INFO | pages.trip_page | Closing membership modal
+2026-05-03 19:32:41 | INFO | pages.trip_page | Adding stop: denver
+2026-05-03 19:32:42 | INFO | pages.trip_page | Clicking Launch trip
+2026-05-03 19:32:43 | INFO | pages.trip_page | Closing onboard modal
+2026-05-03 19:32:43 | INFO | pages.trip_page | Checking if trip is loaded
+2026-05-03 19:32:44 | INFO | pages.trip_page | Navigating to My trips
+2026-05-03 19:32:49 | INFO | pages.trip_page | Deleting current trip
+2026-05-03 19:32:50 | INFO | pages.trip_page | Navigating to Roadtrippers
+2026-05-03 19:32:53 | INFO | pages.trip_page | Waiting for map to load
+2026-05-03 19:32:53 | INFO | pages.trip_page | Handling overlays — cookies and promo
+2026-05-03 19:32:54 | INFO | pages.trip_page | Clicking Start Trip
+2026-05-03 19:32:54 | INFO | pages.trip_page | Entering starting point: chicago
+2026-05-03 19:32:55 | INFO | pages.trip_page | Selecting starting point: Chicago Chicago IL
+2026-05-03 19:32:55 | INFO | pages.trip_page | Entering destination: los angeles
+2026-05-03 19:32:55 | INFO | pages.trip_page | Selecting destination: Los Angeles Los Angeles CA
+2026-05-03 19:32:56 | INFO | pages.trip_page | Clicking Create trip
+2026-05-03 19:32:56 | INFO | pages.trip_page | Clicking Launch trip
+2026-05-03 19:32:59 | INFO | pages.trip_page | Closing onboard modal
+2026-05-03 19:32:59 | INFO | pages.trip_page | Navigating to My trips
+2026-05-03 19:33:00 | INFO | pages.trip_page | Navigating to Roadtrippers
+2026-05-03 19:33:03 | INFO | pages.trip_page | Waiting for map to load
+2026-05-03 19:33:03 | INFO | pages.trip_page | Handling overlays — cookies and promo
+2026-05-03 19:33:04 | INFO | pages.trip_page | Clicking Start Trip
+2026-05-03 19:33:04 | INFO | pages.trip_page | Entering starting point: chicago
+2026-05-03 19:33:04 | INFO | pages.trip_page | Selecting starting point: Chicago Chicago IL
+2026-05-03 19:33:05 | INFO | pages.trip_page | Entering destination: los angeles
+2026-05-03 19:33:05 | INFO | pages.trip_page | Selecting destination: Los Angeles Los Angeles CA
+2026-05-03 19:33:07 | INFO | pages.trip_page | Clicking Create trip
+2026-05-03 19:33:07 | INFO | pages.trip_page | Closing membership modal
+2026-05-03 19:33:12 | INFO | pages.trip_page | Clicking Launch trip
+2026-05-03 19:33:12 | INFO | pages.trip_page | Closing onboard modal
+2026-05-03 19:33:13 | INFO | pages.trip_page | Clicking Start Trip
+2026-05-03 19:33:13 | INFO | pages.trip_page | Entering starting point: new york
+2026-05-03 19:33:13 | INFO | pages.trip_page | Selecting starting point: New York
+2026-05-03 19:33:14 | INFO | pages.trip_page | Entering destination: boston
+2026-05-03 19:33:14 | INFO | pages.trip_page | Selecting destination: Boston
+2026-05-03 19:33:16 | INFO | pages.trip_page | Clicking Create trip
+2026-05-03 19:33:21 | INFO | pages.trip_page | Deleting current trip
+2026-05-03 19:33:22 | INFO | pages.trip_page | Navigating to Roadtrippers
+2026-05-03 19:33:25 | INFO | pages.trip_page | Waiting for map to load
