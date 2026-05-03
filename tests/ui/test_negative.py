@@ -7,7 +7,11 @@ def test_unauthenticated_trip_not_saved(browser):
     trip = TripPage(page)
     trip.goto()
     trip.wait_for_map()
+
+    # Handle cookie banner and promo popup
     trip.handle_overlays()
+
+    # Create a trip without being logged in
     trip.click_start_trip()
     trip.enter_starting_point("chicago")
     trip.select_starting_point("Chicago Chicago IL")
@@ -18,7 +22,7 @@ def test_unauthenticated_trip_not_saved(browser):
     trip.close_onboard_modal()
     trip.go_to_my_trips()
 
-    # Assertions
+    # Verify unauthenticated user sees sign-up prompt
     assert trip.page.get_by_text("Don't lose your progress").is_visible(), \
         "Should show 'Don't lose your progress' warning"
     assert trip.page.get_by_text("Create an account to save trip").is_visible(), \
@@ -47,7 +51,7 @@ def test_trip_limit_shows_membership_modal(authenticated_page):
     trip.close_onboard_modal()
     trip.page.get_by_role("button", name="Close trip").click()
 
-    # Try to create second trip — should show membership modal
+    # Close current trip and try to create a second one
     trip.click_start_trip()
     trip.enter_starting_point("new york")
     trip.select_starting_point("New York")
@@ -55,5 +59,6 @@ def test_trip_limit_shows_membership_modal(authenticated_page):
     trip.select_destination("Boston")
     trip.click_create_trip()
 
+    # Verify membership modal appears — free accounts are limited to 1 trip
     assert trip.page.locator(".rt-button.rt-modal-close-button").first.is_visible(), \
         "Membership modal should appear on second trip creation"
